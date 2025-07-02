@@ -180,11 +180,12 @@ await expect(page.locator('#output')).toContainText('expected');
 
 ## Simple App: Clean Interface
 
-```{r, echo=FALSE, out.width="90%", fig.align="center"}
-knitr::include_graphics("screenshots/simple-app-interface.png")
-```
+<div style="text-align: center;">
+<img src="screenshots/simple-app-interface.png" alt="Simple App Interface" style="width: 90%; max-width: 800px;">
+</div>
 
 **Key Features:**
+
 - Form inputs (text, numeric, select, slider, checkboxes)
 - Interactive Plotly plot
 - DataTable integration
@@ -192,11 +193,12 @@ knitr::include_graphics("screenshots/simple-app-interface.png")
 
 ## Simple App: With Form Data
 
-```{r, echo=FALSE, out.width="90%", fig.align="center"}
-knitr::include_graphics("screenshots/simple-app-form-filled.png")
-```
+<div style="text-align: center;">
+<img src="screenshots/simple-app-form-filled.png" alt="Simple App Form Filled" style="width: 90%; max-width: 800px;">
+</div>
 
 **Demonstrating:**
+
 - Form interactions and validation
 - Real-time reactive updates
 - Plot and table data changes
@@ -204,9 +206,9 @@ knitr::include_graphics("screenshots/simple-app-form-filled.png")
 
 ## Simple App: Mobile Responsive
 
-```{r, echo=FALSE, out.width="60%", fig.align="center"}
-knitr::include_graphics("screenshots/simple-app-mobile.png")
-```
+<div style="text-align: center;">
+<img src="screenshots/simple-app-mobile.png" alt="Simple App Mobile" style="width: 60%; max-width: 400px;">
+</div>
 
 **Mobile Testing:**
 ```javascript
@@ -238,11 +240,12 @@ test('should handle form submission workflow', async ({ page }) => {
 
 ## Modular App: Dashboard Overview
 
-```{r, echo=FALSE, out.width="90%", fig.align="center"}
-knitr::include_graphics("screenshots/modular-app-dashboard.png")
-```
+<div style="text-align: center;">
+<img src="screenshots/modular-app-dashboard.png" alt="Modular App Dashboard" style="width: 90%; max-width: 800px;">
+</div>
 
 **Features:**
+
 - Shinydashboard layout
 - Multiple counter modules
 - Tab-based navigation
@@ -250,9 +253,9 @@ knitr::include_graphics("screenshots/modular-app-dashboard.png")
 
 ## Modular App: Inter-Module Communication
 
-```{r, echo=FALSE, out.width="90%", fig.align="center"}
-knitr::include_graphics("screenshots/modular-app-communication.png")
-```
+<div style="text-align: center;">
+<img src="screenshots/modular-app-communication.png" alt="Modular App Communication" style="width: 90%; max-width: 800px;">
+</div>
 
 **Testing Module Communication:**
 ```javascript
@@ -266,11 +269,12 @@ test('should communicate between modules', async ({ page }) => {
 
 ## Modular App: History & Statistics
 
-```{r, echo=FALSE, out.width="90%", fig.align="center"}
-knitr::include_graphics("screenshots/modular-app-summary.png")
-```
+<div style="text-align: center;">
+<img src="screenshots/modular-app-summary.png" alt="Modular App Summary" style="width: 90%; max-width: 800px;">
+</div>
 
 **Advanced Testing:**
+
 - DataTable interactions
 - History tracking
 - Statistical calculations
