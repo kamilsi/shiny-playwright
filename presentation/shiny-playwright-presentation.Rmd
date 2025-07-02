@@ -180,7 +180,9 @@ await expect(page.locator('#output')).toContainText('expected');
 
 ## Simple App: Clean Interface
 
-![Simple App Interface](screenshots/simple-app-interface.png)
+```{r, echo=FALSE, out.width="90%", fig.align="center"}
+knitr::include_graphics("screenshots/simple-app-interface.png")
+```
 
 **Key Features:**
 - Form inputs (text, numeric, select, slider, checkboxes)
@@ -190,7 +192,9 @@ await expect(page.locator('#output')).toContainText('expected');
 
 ## Simple App: With Form Data
 
-![Simple App Form Filled](screenshots/simple-app-form-filled.png)
+```{r, echo=FALSE, out.width="90%", fig.align="center"}
+knitr::include_graphics("screenshots/simple-app-form-filled.png")
+```
 
 **Demonstrating:**
 - Form interactions and validation
@@ -200,7 +204,9 @@ await expect(page.locator('#output')).toContainText('expected');
 
 ## Simple App: Mobile Responsive
 
-![Simple App Mobile](screenshots/simple-app-mobile.png)
+```{r, echo=FALSE, out.width="60%", fig.align="center"}
+knitr::include_graphics("screenshots/simple-app-mobile.png")
+```
 
 **Mobile Testing:**
 ```javascript
@@ -232,7 +238,9 @@ test('should handle form submission workflow', async ({ page }) => {
 
 ## Modular App: Dashboard Overview
 
-![Modular App Dashboard](screenshots/modular-app-dashboard.png)
+```{r, echo=FALSE, out.width="90%", fig.align="center"}
+knitr::include_graphics("screenshots/modular-app-dashboard.png")
+```
 
 **Features:**
 - Shinydashboard layout
@@ -242,7 +250,9 @@ test('should handle form submission workflow', async ({ page }) => {
 
 ## Modular App: Inter-Module Communication
 
-![Modular App Communication](screenshots/modular-app-communication.png)
+```{r, echo=FALSE, out.width="90%", fig.align="center"}
+knitr::include_graphics("screenshots/modular-app-communication.png")
+```
 
 **Testing Module Communication:**
 ```javascript
@@ -256,7 +266,9 @@ test('should communicate between modules', async ({ page }) => {
 
 ## Modular App: History & Statistics
 
-![Modular App Summary](screenshots/modular-app-summary.png)
+```{r, echo=FALSE, out.width="90%", fig.align="center"}
+knitr::include_graphics("screenshots/modular-app-summary.png")
+```
 
 **Advanced Testing:**
 - DataTable interactions

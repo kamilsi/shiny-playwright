@@ -38,6 +38,32 @@ npm install
 npx playwright install
 ```
 
+## Screenshots
+
+### Simple App
+A comprehensive form-based application with reactive outputs:
+
+![Simple App Interface](presentation/screenshots/simple-app-interface.png)
+*Clean interface with various input controls*
+
+![Simple App with Data](presentation/screenshots/simple-app-form-filled.png)
+*Form filled with data showing reactive updates*
+
+![Simple App Mobile](presentation/screenshots/simple-app-mobile.png)
+*Mobile responsive design*
+
+### Modular App
+A complex dashboard application using Shiny modules:
+
+![Modular App Dashboard](presentation/screenshots/modular-app-dashboard.png)
+*Dashboard with multiple counter modules*
+
+![Modular App Communication](presentation/screenshots/modular-app-communication.png)
+*Inter-module communication and cross-counter operations*
+
+![Modular App Summary](presentation/screenshots/modular-app-summary.png)
+*History tracking and statistics*
+
 ## Running the Apps
 
 ### Simple App
