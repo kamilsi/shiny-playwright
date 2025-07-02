@@ -1,0 +1,29 @@
+# Node modules
+node_modules/
+
+# Test results
+test-results/
+playwright-report/
+
+# R
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Playwright
+/test-results/
+/playwright-report/
+/playwright/.cache/ 

@@ -1,0 +1,602 @@
+---
+title: "Testing Shiny Apps with Playwright"
+subtitle: "Modern E2E Testing for R Shiny Applications"
+author: "Kamil Sijko"
+date: "`r Sys.Date()`"
+output: 
+  ioslides_presentation:
+    widescreen: true
+    smaller: true
+    css: styles.css
+  slidy_presentation: default
+  beamer_presentation: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, eval = FALSE, warning = FALSE, message = FALSE)
+```
+
+## Built with AI-Powered Development
+
+**This entire demo repository was created using:**
+
+- **Cursor IDE** - AI-powered code editor
+- **Claude 4** - Advanced AI assistant  
+- **MCP (Model Context Protocol)** - Live browser interaction and file management
+- **100% AI-generated** - Apps, tests, presentation, and documentation
+
+*Demonstrating the future of software development with AI assistance*
+
+## Agenda
+
+- Why test Shiny applications?
+- Introduction to Playwright
+- Setting up Playwright for Shiny
+- Testing strategies and patterns
+- Live demo: Simple app testing
+- Live demo: Modular app testing  
+- Best practices and pitfalls
+- Q&A
+
+## Why Test Shiny Applications?
+
+**The Challenge:**
+- Shiny apps are interactive and stateful
+- Complex reactive dependencies
+- User interactions drive behavior
+- Traditional unit tests miss integration issues
+
+**The Solution:**
+- End-to-end (E2E) testing
+- Test from user's perspective
+- Validate complete workflows
+- Catch regression bugs early
+
+## Testing Approaches Comparison
+
+| Approach | Pros | Cons |
+|----------|------|------|
+| **Manual Testing** | Easy to start, comprehensive | Time-consuming, not repeatable |
+| **shinytest** | R-native, simple setup | Limited browser support, maintenance issues |
+| **RSelenium** | Full browser control | Complex setup, flaky tests |
+| **Playwright** | Modern, reliable, fast | Node.js dependency, learning curve |
+
+## What is Playwright?
+
+> Playwright is a modern end-to-end testing framework for web applications
+
+**Key Features:**
+- Multiple browser support (Chrome, Firefox, Safari)
+- Auto-wait for elements (no more flaky tests!)
+- Built-in screenshots and video recording
+- Network interception and mocking
+- Mobile testing support
+- Parallel test execution
+
+## Playwright vs Other Tools
+
+```javascript
+// Playwright - Auto-waits, reliable
+await page.click('#submit-button');
+await expect(page.locator('#result')).toContainText('Success');
+
+// Selenium - Manual waits, prone to issues  
+driver.findElement(By.id("submit-button")).click();
+WebDriverWait wait = new WebDriverWait(driver, 10);
+wait.until(ExpectedConditions.textToBePresentInElementLocated(
+    By.id("result"), "Success"));
+```
+
+**Playwright advantages:**
+- Automatic waiting strategies
+- Better error messages
+- Faster execution
+- Modern JavaScript/TypeScript API
+
+## Setting Up Playwright for Shiny
+
+**1. Project Structure:**
+```
+project/
+├── app.R                 # Your Shiny app
+├── tests/               # Test directory
+│   └── app.spec.js      # Test file
+├── package.json         # Node.js dependencies
+└── playwright.config.js # Playwright configuration
+```
+
+**2. Install Dependencies:**
+```bash
+npm init -y
+npm install --save-dev @playwright/test
+npx playwright install
+```
+
+## Basic Configuration
+
+```javascript
+// playwright.config.js
+module.exports = defineConfig({
+  testDir: './tests',
+  use: {
+    baseURL: 'http://localhost:3001',
+    actionTimeout: 30000,  // Shiny can be slow
+    navigationTimeout: 60000,
+  },
+  webServer: {
+    command: 'Rscript -e "shiny::runApp(port=3001)"',
+    port: 3001,
+    reuseExistingServer: !process.env.CI,
+  },
+});
+```
+
+**Key Settings for Shiny:**
+- Longer timeouts (Shiny reactive updates)
+- Auto-start Shiny server
+- Screenshot on failure
+
+## Test Structure Example
+
+```javascript
+const { test, expect } = require('@playwright/test');
+
+test.describe('Shiny App Tests', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+  });
+
+  test('should update output when input changes', async ({ page }) => {
+    await page.fill('#text_input', 'Hello Playwright');
+    await page.waitForTimeout(500); // Wait for reactive update
+    
+    await expect(page.locator('#output'))
+      .toContainText('Hello Playwright');
+  });
+});
+```
+
+## Key Testing Patterns for Shiny
+
+**1. Use data-testid attributes:**
+```r
+# In your Shiny UI
+actionButton("submit", "Submit", `data-testid` = "submit-btn")
+
+# In your test
+await page.getByTestId('submit-btn').click();
+```
+
+**2. Wait for reactive updates:**
+```javascript
+// Change input
+await page.fill('#input', 'new value');
+// Wait for Shiny to react
+await page.waitForTimeout(500);
+// Assert result
+await expect(page.locator('#output')).toContainText('expected');
+```
+
+## Simple App: Clean Interface
+
+![Simple App Interface](screenshots/simple-app-interface.png)
+
+**Key Features:**
+- Form inputs (text, numeric, select, slider, checkboxes)
+- Interactive Plotly plot
+- DataTable integration
+- Reactive form summary
+
+## Simple App: With Form Data
+
+![Simple App Form Filled](screenshots/simple-app-form-filled.png)
+
+**Demonstrating:**
+- Form interactions and validation
+- Real-time reactive updates
+- Plot and table data changes
+- User feedback and notifications
+
+## Simple App: Mobile Responsive
+
+![Simple App Mobile](screenshots/simple-app-mobile.png)
+
+**Mobile Testing:**
+```javascript
+test('should work on mobile devices', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  // Test continues...
+});
+```
+
+## Testing Complex Interactions
+
+```javascript
+test('should handle form submission workflow', async ({ page }) => {
+  // Fill form
+  await page.fill('#text_input', 'Test Data');
+  await page.fill('#numeric_input', '42');
+  await page.selectOption('#select_input', 'option2');
+  
+  // Submit and verify
+  await page.getByTestId('submit-button').click();
+  await page.waitForSelector('.shiny-notification');
+  
+  // Check outputs updated
+  await expect(page.getByTestId('form-summary'))
+    .toContainText('Test Data');
+  await expect(page.locator('.plotly')).toBeVisible();
+});
+```
+
+## Modular App: Dashboard Overview
+
+![Modular App Dashboard](screenshots/modular-app-dashboard.png)
+
+**Features:**
+- Shinydashboard layout
+- Multiple counter modules
+- Tab-based navigation
+- Global controls
+
+## Modular App: Inter-Module Communication
+
+![Modular App Communication](screenshots/modular-app-communication.png)
+
+**Testing Module Communication:**
+```javascript
+test('should communicate between modules', async ({ page }) => {
+  await page.getByTestId('increment-btn-counter1').click();
+  await page.getByTestId('sum-all-btn').click();
+  await expect(page.getByTestId('sum-result'))
+    .toContainText('Sum: 6'); // 5 + 1
+});
+```
+
+## Modular App: History & Statistics
+
+![Modular App Summary](screenshots/modular-app-summary.png)
+
+**Advanced Testing:**
+- DataTable interactions
+- History tracking
+- Statistical calculations
+- Snapshot functionality
+
+## Testing Shiny Modules
+
+```r
+# counter_module.R
+counterUI <- function(id, label = "Counter") {
+  ns <- NS(id)
+  div(
+    actionButton(ns("increment"), "+", 
+                `data-testid` = paste0("increment-btn-", id)),
+    textOutput(ns("value"), 
+              `data-testid` = paste0("counter-value-", id))
+  )
+}
+```
+
+```javascript
+// Testing namespaced modules
+test('should handle module interactions', async ({ page }) => {
+  await page.getByTestId('increment-btn-counter1').click();
+  await expect(page.getByTestId('counter-value-counter1'))
+    .toContainText('1');
+    
+  // Test isolation
+  await expect(page.getByTestId('counter-value-counter2'))
+    .toContainText('0'); // Should not change
+});
+```
+
+## Cross-Browser Testing
+
+```javascript
+// playwright.config.js
+module.exports = defineConfig({
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+    { name: 'Mobile Chrome', use: { ...devices['Pixel 5'] } },
+    { name: 'Mobile Safari', use: { ...devices['iPhone 12'] } },
+  ],
+});
+```
+
+**Run 150 tests across 5 browsers:**
+```bash
+npx playwright test  # All browsers
+npx playwright test --project=chromium  # Single browser
+```
+
+## Page Object Model Pattern
+
+```javascript
+// pageObjects/ShinyApp.js
+class ShinyApp {
+  constructor(page) {
+    this.page = page;
+    this.textInput = page.locator('#text_input');
+    this.submitBtn = page.getByTestId('submit-button');
+    this.formSummary = page.getByTestId('form-summary');
+  }
+
+  async fillForm(text, number) {
+    await this.textInput.fill(text);
+    await this.page.fill('#numeric_input', number.toString());
+  }
+
+  async submit() {
+    await this.submitBtn.click();
+    await this.page.waitForSelector('.shiny-notification');
+  }
+}
+```
+
+## Custom Waiting Strategies
+
+```javascript
+// Wait for Shiny reactive updates
+const waitForShinyUpdate = async (page, timeout = 1000) => {
+  await page.waitForTimeout(timeout);
+  await page.waitForLoadState('networkidle');
+};
+
+// Wait for specific Shiny output
+const waitForOutput = async (page, selector, expectedText) => {
+  await page.waitForFunction(
+    (sel, text) => {
+      const element = document.querySelector(sel);
+      return element && element.textContent.includes(text);
+    },
+    [selector, expectedText],
+    { timeout: 10000 }
+  );
+};
+```
+
+## Testing DataTables
+
+```javascript
+test('should interact with DataTable', async ({ page }) => {
+  // Wait for DataTable to load
+  await page.waitForSelector('.dataTables_wrapper');
+  
+  // Search functionality
+  await page.fill('.dataTables_filter input', 'search term');
+  await page.waitForTimeout(500);
+  
+  // Pagination
+  await page.click('.dataTables_paginate .next');
+  
+  // Sorting
+  await page.click('th:has-text("Column Name")');
+  
+  // Row selection
+  const firstRow = page.locator('tbody tr').first();
+  await firstRow.click();
+  
+  await expect(firstRow).toHaveClass(/selected/);
+});
+```
+
+## Testing Plotly Interactions
+
+```javascript
+test('should interact with Plotly plots', async ({ page }) => {
+  // Wait for plot to render
+  await page.waitForSelector('.plotly');
+  
+  // Hover over data point
+  const plot = page.locator('.plotly .plot-container');
+  await plot.hover({ position: { x: 100, y: 100 } });
+  
+  // Check tooltip
+  await expect(page.locator('.hovertext')).toBeVisible();
+  
+  // Zoom interaction
+  await plot.dragTo(plot, { 
+    sourcePosition: { x: 50, y: 50 },
+    targetPosition: { x: 150, y: 150 }
+  });
+  
+  // Reset zoom
+  await page.locator('.plotly .modebar-btn[data-title="Reset axes"]').click();
+});
+```
+
+## Handling Notifications
+
+```javascript
+test('should handle Shiny notifications', async ({ page }) => {
+  await page.getByTestId('submit-button').click();
+  
+  // Wait for notification
+  const notification = page.locator('.shiny-notification');
+  await expect(notification).toBeVisible();
+  await expect(notification).toContainText('Success');
+  
+  // Wait for auto-dismiss or manually close
+  await page.locator('.shiny-notification .close').click();
+  await expect(notification).not.toBeVisible();
+});
+```
+
+## Error Handling & Debugging
+
+```javascript
+test('should handle errors gracefully', async ({ page }) => {
+  // Listen for console errors
+  page.on('console', msg => {
+    if (msg.type() === 'error') {
+      console.log('Browser error:', msg.text());
+    }
+  });
+  
+  // Take screenshot on failure
+  test.afterEach(async ({ page }, testInfo) => {
+    if (testInfo.status !== testInfo.expectedStatus) {
+      await page.screenshot({ 
+        path: `screenshots/failure-${testInfo.title}.png` 
+      });
+    }
+  });
+});
+```
+
+## Performance Testing
+
+```javascript
+test('should load quickly', async ({ page }) => {
+  const startTime = Date.now();
+  
+  await page.goto('/');
+  await page.waitForSelector('[data-testid="app-loaded"]');
+  
+  const loadTime = Date.now() - startTime;
+  expect(loadTime).toBeLessThan(5000); // 5 second max
+});
+
+test('should handle rapid interactions', async ({ page }) => {
+  // Rapid button clicks
+  for (let i = 0; i < 10; i++) {
+    await page.getByTestId('increment-btn').click();
+    await page.waitForTimeout(100);
+  }
+  
+  await expect(page.getByTestId('counter-value'))
+    .toContainText('10');
+});
+```
+
+## CI/CD Integration
+
+```yaml
+# .github/workflows/tests.yml
+name: Playwright Tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+      - uses: r-lib/actions/setup-r@v2
+      
+      - name: Install R dependencies
+        run: |
+          install.packages(c('shiny', 'shinydashboard', 'DT', 'plotly'))
+        shell: Rscript {0}
+        
+      - name: Install Playwright
+        run: |
+          npm ci
+          npx playwright install --with-deps
+          
+      - name: Run tests
+        run: npx playwright test
+        
+      - uses: actions/upload-artifact@v3
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report/
+```
+
+## Common Pitfalls & Solutions
+
+**❌ Problem: Flaky tests due to timing**
+```javascript
+// DON'T: Fixed waits
+await page.waitForTimeout(3000);
+
+// DO: Wait for specific conditions
+await page.waitForSelector('#output:has-text("Expected")', {timeout: 10000});
+```
+
+**❌ Problem: Brittle selectors**
+```javascript
+// DON'T: CSS selectors that can break
+await page.click('div.row:nth-child(2) > div:nth-child(1) > button');
+
+// DO: Semantic selectors
+await page.getByTestId('submit-button').click();
+```
+
+## Best Practices Summary
+
+1. **Use data-testid attributes** for reliable selectors
+2. **Wait for Shiny reactivity** with appropriate timeouts
+3. **Test user workflows**, not implementation details
+4. **Use Page Object Model** for maintainable tests
+5. **Run tests in parallel** for faster feedback
+6. **Include visual testing** with screenshots
+7. **Test across browsers** and devices
+8. **Integrate with CI/CD** for continuous testing
+
+## Live Demo Time! 🚀
+
+**Let's run our tests live:**
+
+1. **Simple App Tests** - 12 tests covering form interactions
+2. **Modular App Tests** - 18 tests covering complex modules
+3. **Cross-browser execution** - Chrome, Firefox, Safari
+4. **Screenshot generation** - Automated visual documentation
+
+```bash
+# Run all tests
+npx playwright test --headed
+
+# Generate fresh screenshots
+node presentation/take-screenshots.js
+```
+
+## Future Roadmap
+
+**Playwright + Shiny ecosystem:**
+- Integration with `{golem}` framework
+- Shiny for Python support
+- Visual regression testing tools
+- Performance monitoring integration
+- Cloud testing platforms
+
+**Getting involved:**
+- Contribute to examples repository
+- Share testing patterns
+- Report Shiny-specific issues
+- Build testing utilities
+
+## Resources & Getting Started
+
+**Documentation:**
+- [Playwright Official Docs](https://playwright.dev)
+- [Shiny Testing Guide](https://shiny.rstudio.com/articles/testing.html)
+- [This Demo Repository](https://github.com/kamilsi/shiny-playwright)
+
+**Next Steps:**
+1. Clone the demo repository
+2. Install dependencies (`npm install`)
+3. Run example tests (`npx playwright test`)
+4. Adapt patterns to your apps
+5. Build your test suite incrementally
+
+**Built with:** Cursor + Claude 4 + MCP - *The future of AI-assisted development*
+
+## Thank You! Questions?
+
+**Kamil Sijko**
+
+📧 Contact me for questions about Shiny testing
+
+🔗 Demo repository: [github.com/kamilsi/shiny-playwright](https://github.com/kamilsi/shiny-playwright)
+
+💡 **This entire demo was created with AI assistance** - showcasing the power of:
+- Cursor IDE
+- Claude 4 
+- Model Context Protocol (MCP)
+
+*Let's discuss how AI is transforming software development!* 

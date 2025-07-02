@@ -1,0 +1,29 @@
+{
+  "name": "shiny-playwright-demo",
+  "version": "1.0.0",
+  "description": "Demo repository for testing Shiny applications with Playwright",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed",
+    "test:simple": "playwright test simple-app",
+    "test:modular": "playwright test modular-app",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report",
+    "install-browsers": "playwright install"
+  },
+  "keywords": [
+    "shiny",
+    "playwright",
+    "testing",
+    "r",
+    "automation"
+  ],
+  "author": "Demo Author",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.40.0"
+  },
+  "dependencies": {}
+} 

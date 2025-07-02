@@ -1,0 +1,68 @@
+/* Custom styles for Shiny-Playwright presentation */
+
+.reveal .slides section {
+  text-align: left;
+}
+
+.reveal h1, .reveal h2, .reveal h3 {
+  color: #2c3e50;
+}
+
+.reveal pre {
+  font-size: 0.8em;
+  line-height: 1.2;
+}
+
+.reveal code {
+  background-color: #f8f8f8;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+.reveal blockquote {
+  border-left: 4px solid #3498db;
+  padding-left: 20px;
+  font-style: italic;
+  background-color: #ecf0f1;
+}
+
+/* Table styling */
+.reveal table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.reveal table th,
+.reveal table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+.reveal table th {
+  background-color: #3498db;
+  color: white;
+}
+
+/* Highlight boxes */
+.highlight-box {
+  background-color: #e8f5e8;
+  border: 1px solid #4caf50;
+  padding: 10px;
+  border-radius: 5px;
+  margin: 10px 0;
+}
+
+.warning-box {
+  background-color: #fff3cd;
+  border: 1px solid #ffc107;
+  padding: 10px;
+  border-radius: 5px;
+  margin: 10px 0;
+}
+
+/* Code blocks */
+.reveal pre code {
+  max-height: 500px;
+  overflow-y: auto;
+} 
