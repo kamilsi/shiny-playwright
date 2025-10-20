@@ -23,7 +23,7 @@
   "author": "Demo Author",
   "license": "MIT",
   "devDependencies": {
-    "@playwright/test": "^1.40.0"
+    "@playwright/test": "^1.56.1"
   },
   "dependencies": {}
 } 
